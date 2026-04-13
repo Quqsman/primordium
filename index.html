@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primordium</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#02060e;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:'Courier New',Courier,monospace;overflow:hidden}
+#game-container{max-width:780px;width:100%;border-radius:12px;overflow:hidden;border:0.5px solid #1D9E7540;box-shadow:0 0 40px rgba(29,158,117,0.08);position:relative;outline:none}
+#game-canvas{display:block;width:100%;cursor:crosshair;position:relative;z-index:1}
+#hud-top{height:40px;background:#040c16;border-bottom:0.5px solid #1D9E7540;display:flex;align-items:center;padding:0 12px;gap:14px;color:#5DCAA5;font-size:11px;position:relative;z-index:2}
+#hud-top .val{font-size:14px;font-weight:500;color:#9FE1CB}
+#hud-top .lbl{opacity:0.6;font-size:10px;margin-right:3px}
+#timer-bar{height:3px;background:#1D9E75;position:absolute;bottom:0;left:0;transition:width 0.3s linear,background 0.3s}
+#hud-bottom{height:44px;background:#040c16;border-top:0.5px solid #1D9E7540;display:flex;align-items:center;padding:0 12px;gap:10px;font-size:10px;color:#5DCAA5;position:relative;z-index:2}
+.stat-bar{display:flex;align-items:center;gap:4px}
+.stat-bar .bar-bg{width:60px;height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden}
+.stat-bar .bar-fill{height:100%;border-radius:3px;transition:width 0.3s}
+#btn-evo{position:absolute;right:10px;background:rgba(29,158,117,0.2);border:0.5px solid #1D9E75;color:#5DCAA5;font-family:'Courier New',monospace;font-size:12px;border-radius:6px;padding:5px 14px;cursor:pointer;display:none;transition:background 0.2s;z-index:3}
+#btn-evo:hover{background:rgba(29,158,117,0.4)}
+#menu-overlay{position:absolute;top:0;left:0;width:100%;height:100%;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#menu-overlay.active{display:flex;pointer-events:auto}
+.menu-btn{display:block;width:200px;margin:8px auto;padding:10px;background:rgba(29,158,117,0.1);border:0.5px solid rgba(93,202,165,0.5);border-radius:6px;color:#5DCAA5;font-family:'Courier New',monospace;font-size:14px;text-align:center;cursor:pointer;transition:background 0.2s;pointer-events:auto}
+.menu-btn:hover{background:rgba(29,158,117,0.25)}
+.menu-btn.primary{background:rgba(29,158,117,0.2);border-color:#1D9E75}
+#notification{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 28px;border-radius:8px;font-size:14px;color:#5DCAA5;background:rgba(4,12,22,0.92);border:1px solid #1D9E75;z-index:8;pointer-events:none;opacity:0;transition:opacity 0.5s}
+#tooltip{position:absolute;padding:4px 8px;border-radius:4px;font-size:10px;color:#9FE1CB;background:rgba(4,12,22,0.9);border:0.5px solid #1D9E7560;z-index:15;pointer-events:none;display:none}
+</style>
+</head>
+<body>
+<div id="game-container" tabindex="0">
+  <div id="hud-top">
+    <span><span class="lbl">Поколение</span><span class="val" id="h-gen">1</span></span>
+    <span><span class="lbl">ДНК</span><span class="val" id="h-dna">0</span></span>
+    <span><span class="lbl">Еда</span><span class="val" id="h-food">0</span></span>
+    <span><span class="lbl">Особи</span><span class="val" id="h-pop">0/0</span></span>
+    <span><span class="lbl">Фаза</span><span class="val" id="h-phase">Микробы</span></span>
+    <span id="h-event" style="margin-left:auto;font-size:10px;opacity:0.6"></span>
+    <div id="timer-bar"></div>
+  </div>
+  <canvas id="game-canvas" width="780" height="480"></canvas>
+  <div id="hud-bottom">
+    <div class="stat-bar"><span>СКР</span><div class="bar-bg"><div class="bar-fill" id="bar-speed" style="background:#1D9E75;width:30%"></div></div></div>
+    <div class="stat-bar"><span>РАЗ</span><div class="bar-bg"><div class="bar-fill" id="bar-size" style="background:#378ADD;width:12%"></div></div></div>
+    <div class="stat-bar"><span>СЕН</span><div class="bar-bg"><div class="bar-fill" id="bar-sense" style="background:#D4537E;width:12%"></div></div></div>
+    <div class="stat-bar"><span>БРН</span><div class="bar-bg"><div class="bar-fill" id="bar-armor" style="background:#EF9F27;width:0%"></div></div></div>
+    <button id="btn-evo">Эволюция →</button>
+  </div>
+  <div id="menu-overlay"></div>
+  <div id="notification"></div>
+  <div id="tooltip"></div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
